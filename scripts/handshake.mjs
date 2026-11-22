@@ -1,0 +1,24 @@
+// End-to-end check: starts the server, runs initialize + tools/list, a dry-run write and a forbidden read.
+import { spawn } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const base = mkdtempSync(join(tmpdir(), 'fsh-'));
+mkdirSync(join(base, 'ws')); writeFileSync(join(base, 'ws', 'a.txt'), 'hello'); mkdirSync(join(base, 'altro')); writeFileSync(join(base, 'altro', 's.txt'), 'secret');
+writeFileSync(join(base, 'policy.json'), JSON.stringify({ roots: [{ path: join(base, 'ws'), mode: 'rw' }], stateDir: join(base, 'state') }));
+const p = spawn('node', ['--import', 'tsx', 'src/index.ts'], { env: { ...process.env, FS_SANDBOX_POLICY: join(base, 'policy.json') }, stdio: ['pipe', 'pipe', 'inherit'] });
+let buf = ''; const waiting = new Map();
+p.stdout.on('data', (d) => { buf += d; let i; while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i); buf = buf.slice(i + 1); try { const m = JSON.parse(l); waiting.get(m.id)?.(m); } catch {} } });
+const rpc = (id, method, params) => new Promise((res) => { waiting.set(id, res); p.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n'); });
+const t = setTimeout(() => { console.error('TIMEOUT'); process.exit(2); }, 20000);
+const init = await rpc(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'handshake', version: '0' } });
+p.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
+const tools = await rpc(2, 'tools/list', {});
+const dry = await rpc(3, 'tools/call', { name: 'write_file', arguments: { path: join(base, 'ws', 'b.txt'), content: 'x', dryRun: true } });
+const bad = await rpc(4, 'tools/call', { name: 'read_file', arguments: { path: join(base, 'altro', 's.txt') } });
+const names = tools.result.tools.map((x) => x.name);
+const results = { server: init.result.serverInfo.name, tools: names, dryRun: dry.result.content[0].text, forbidden: bad.result.content[0].text, forbiddenIsError: bad.result.isError === true };
+console.log(JSON.stringify(results, null, 2));
+clearTimeout(t); p.kill();
+const pass = names.length === 4 && results.forbiddenIsError && results.forbidden.includes('OUTSIDE_ROOT') && results.dryRun.includes('"dryRun":true');
+console.log(pass ? 'HANDSHAKE OK' : 'HANDSHAKE FAILED'); process.exit(pass ? 0 : 1);

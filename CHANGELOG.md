@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.1 — 2026-11-23
+- All messages and tool descriptions in English.
+
+## 0.1.0 — 2026-11-22
+- First release: declarative policy (ro/rw roots, deny patterns, size limit), path canonicalization with symlink resolution (also for files that don't exist yet), component-based containment, hash-chained JSONL audit log, dry-run writes, undo of the last write.
+- Tools: read_file, list_dir, write_file, undo_last_write.
+- Regression tests for the string-prefix (CVE-2025-53110 class) and symlink escape (CVE-2025-53109 class) bug classes, on Linux and Windows (junctions).

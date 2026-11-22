@@ -1,0 +1,10 @@
+{
+  "roots": [
+    { "path": "./workspace", "mode": "rw" },
+    { "path": "./docs", "mode": "ro" }
+  ],
+  "denyGlobs": [".git", ".env", "*.pem", "*.key", "id_rsa*"],
+  "maxFileBytes": 1000000,
+  "auditFile": "./.fs-sandbox/audit.jsonl",
+  "stateDir": "./.fs-sandbox"
+}
