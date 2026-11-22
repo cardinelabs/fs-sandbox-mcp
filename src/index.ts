@@ -15,7 +15,7 @@ const policy = JSON.parse(readFileSync(policyFile, 'utf8')) as Policy & { auditF
 const stateDir = policy.stateDir ?? join(process.cwd(), '.fs-sandbox');
 const ops = new FsOps(new Sandbox(policy), new AuditLog(policy.auditFile ?? join(stateDir, 'audit.jsonl')), join(stateDir, 'undo'));
 
-const server = new McpServer({ name: 'fs-sandbox-mcp', version: '0.1.2' });
+const server = new McpServer({ name: 'fs-sandbox-mcp', version: '0.1.3' });
 type Result = { content: { type: 'text'; text: string }[]; isError?: boolean };
 const ok = (text: string): Result => ({ content: [{ type: 'text', text }] });
 const fail = (e: unknown): Result => ({ content: [{ type: 'text', text: e instanceof PolicyError ? `[${e.code}] ${e.message}` : `Error: ${(e as Error).message}` }], isError: true });
