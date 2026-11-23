@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-11-23
+- Zero-config mode: `FS_SANDBOX_RW_DIR` and optional `FS_SANDBOX_RO_DIR` instead of a policy file; secrets and `.fs-sandbox` denied by default.
+- Tool annotations (title, readOnlyHint, destructiveHint) for clients and directories.
+- Claude Desktop bundle (`.mcpb`) and Claude Code plugin.
+- Privacy policy in the README.
+
 ## 0.1.3 — 2026-11-23
 - License holder: Edoardo D'Alesio (Cardine Labs).
 

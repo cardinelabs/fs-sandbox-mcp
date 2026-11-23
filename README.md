@@ -17,14 +17,37 @@ fs-sandbox-mcp canonicalizes every path (symlinks resolved, also for files that 
 - Tools: `read_file`, `list_dir`, `write_file`, `undo_last_write`.
 
 ## Quickstart
+
+**Zero config.** Point it at one writable folder (and, optionally, one read-only folder):
+```json
+{ "mcpServers": { "fs-sandbox": { "command": "npx", "args": ["-y", "@cardinelabs/fs-sandbox-mcp"],
+  "env": { "FS_SANDBOX_RW_DIR": "/path/to/workspace", "FS_SANDBOX_RO_DIR": "/path/to/docs" } } } }
+```
+Secrets (`.env`, keys, `.git`) are denied by default and the audit log goes to `.fs-sandbox/audit.jsonl` inside the writable folder.
+
+**Full policy.** For several roots, custom deny patterns or a size limit, use a policy file (example: `policy.example.json`):
 ```bash
 FS_SANDBOX_POLICY=./policy.json npx -y @cardinelabs/fs-sandbox-mcp
 ```
-Example policy: `policy.example.json`.
 
-```json
-{ "mcpServers": { "fs-sandbox": { "command": "npx", "args": ["-y", "@cardinelabs/fs-sandbox-mcp"], "env": { "FS_SANDBOX_POLICY": "/path/policy.json" } } } }
+**Claude Desktop.** Download `fs-sandbox-<version>.mcpb` from the [releases](https://github.com/cardinelabs/fs-sandbox-mcp/releases), double-click it and pick the folders.
+
+**Claude Code.** Install the plugin from this repository:
+```bash
+/plugin marketplace add cardinelabs/fs-sandbox-mcp
+/plugin install fs-sandbox@cardinelabs
 ```
+The plugin confines the agent to the current project folder.
 
 ## Limits
 Text files only; no file watching; undo keeps the history of the current session only.
+
+## Privacy Policy
+
+fs-sandbox-mcp runs entirely on your machine. It collects no telemetry and sends nothing over the network.
+
+- **Data collected:** none by us. The server reads and writes only files inside the folders you configure.
+- **Use and storage:** the audit log (`.fs-sandbox/audit.jsonl`) and undo copies are stored locally, inside your writable folder.
+- **Third-party sharing:** none. File contents reach only the AI client you connected (for example Claude), under that client's own privacy policy.
+- **Retention:** local files stay until you delete them; undo history lasts for the current session.
+- **Contact:** open an issue at https://github.com/cardinelabs/fs-sandbox-mcp/issues.

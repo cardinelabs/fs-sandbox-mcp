@@ -1,0 +1,10 @@
+{
+  "name": "fs-sandbox",
+  "version": "0.2.0",
+  "description": "Confine Claude's file access to the current project, with a tamper-evident audit log, dry-run writes and undo.",
+  "author": { "name": "Cardine Labs", "url": "https://github.com/cardinelabs" },
+  "homepage": "https://github.com/cardinelabs/fs-sandbox-mcp",
+  "repository": "https://github.com/cardinelabs/fs-sandbox-mcp",
+  "license": "MIT",
+  "keywords": ["filesystem", "sandbox", "audit", "security", "mcp"]
+}

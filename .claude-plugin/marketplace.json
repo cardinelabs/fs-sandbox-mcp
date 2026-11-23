@@ -1,0 +1,7 @@
+{
+  "name": "cardinelabs",
+  "owner": { "name": "Cardine Labs", "url": "https://github.com/cardinelabs" },
+  "plugins": [
+    { "name": "fs-sandbox", "source": "./plugin", "description": "Confine Claude's file access to the current project, with audit log, dry-run and undo." }
+  ]
+}

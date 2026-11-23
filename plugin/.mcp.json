@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fs-sandbox": {
+      "command": "npx",
+      "args": ["-y", "@cardinelabs/fs-sandbox-mcp@^0.2.0"],
+      "env": { "FS_SANDBOX_RW_DIR": "." }
+    }
+  }
+}
