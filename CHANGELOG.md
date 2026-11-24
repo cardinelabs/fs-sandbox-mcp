@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 — 2026-11-24
+- Registered in the official MCP Registry (mcpName io.github.cardinelabs/fs-sandbox-mcp).
+
 ## 0.2.0 — 2026-11-23
 - Zero-config mode: `FS_SANDBOX_RW_DIR` and optional `FS_SANDBOX_RO_DIR` instead of a policy file; secrets and `.fs-sandbox` denied by default.
 - Tool annotations (title, readOnlyHint, destructiveHint) for clients and directories.

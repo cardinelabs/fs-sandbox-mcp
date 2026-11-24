@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cardinelabs/fs-sandbox-mcp",
+  "title": "FS Sandbox",
+  "description": "Filesystem MCP server with folder allow-list, tamper-evident audit log, dry-run writes and undo.",
+  "repository": { "url": "https://github.com/cardinelabs/fs-sandbox-mcp", "source": "github" },
+  "version": "0.2.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@cardinelabs/fs-sandbox-mcp",
+      "version": "0.2.1",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "FS_SANDBOX_RW_DIR", "description": "Folder the agent can read and write", "isRequired": true },
+        { "name": "FS_SANDBOX_RO_DIR", "description": "Optional folder the agent can only read", "isRequired": false },
+        { "name": "FS_SANDBOX_POLICY", "description": "Optional JSON policy file (replaces the two folders above)", "isRequired": false }
+      ]
+    }
+  ]
+}
