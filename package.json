@@ -1,6 +1,6 @@
 {
   "name": "@cardinelabs/fs-sandbox-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Filesystem MCP server with declarative policy, tamper-evident audit log, dry-run writes and undo. Regression tests for known path-confinement bug classes.",
   "type": "module",
   "license": "MIT",

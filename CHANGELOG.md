@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2 — 2026-12-05
+- Rewritten README: install guides for Claude Desktop, Claude Code, Cursor and VS Code, security model with CVE regression tests, comparison with the official filesystem server, troubleshooting and FAQ. No code changes.
+
 ## 0.2.1 — 2026-11-24
 - Registered in the official MCP Registry (mcpName io.github.cardinelabs/fs-sandbox-mcp).
 

@@ -4,12 +4,12 @@
   "title": "FS Sandbox",
   "description": "Filesystem MCP server with folder allow-list, tamper-evident audit log, dry-run writes and undo.",
   "repository": { "url": "https://github.com/cardinelabs/fs-sandbox-mcp", "source": "github" },
-  "version": "0.2.1",
+  "version": "0.2.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@cardinelabs/fs-sandbox-mcp",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         { "name": "FS_SANDBOX_RW_DIR", "description": "Folder the agent can read and write", "isRequired": true },
