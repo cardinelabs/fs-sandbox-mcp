@@ -145,23 +145,31 @@ Tool annotations (`readOnlyHint`, `destructiveHint`) let clients ask for confirm
 
 **How confinement works.**
 
-1. The requested path is resolved against the roots and **canonicalized**: `..` segments are removed and **symlinks and Windows junctions are resolved**. For a file that does not exist yet, the nearest existing parent is resolved, so a new file cannot be created through a symlinked folder that points outside.
+1. The requested path is resolved against the roots and **canonicalized one component at a time**: `..` segments are removed and every **symlink and Windows junction is followed exactly as the operating system would follow it**, including links whose target does not exist yet (*dangling* links), chains of links and links with relative targets. Loops and more than 40 links in one lookup are refused. For a file that does not exist yet, everything up to the first missing name is resolved this way, so a new file cannot be created through a link that points outside.
 2. The canonical path is compared with each canonical root **by path components**. `/allowed_extra/file` is not inside `/allowed`, even though the string starts the same way.
 3. Every segment is checked against `denyGlobs`.
 4. The root's mode is checked (`ro` refuses writes) and the size limit is applied.
-5. The outcome (allowed, denied, dry run, undo) is appended to the audit log.
+5. The file is then opened **without following a symlink in the last component**, and the open file is checked against the approved path (same file, no link swapped in, a regular file with a single hard link). If anything changed between the check and the open, the operation is refused with `CHANGED`. A file that is hard-linked elsewhere is refused, because its content may also live outside the roots.
+6. New files are created exclusively, so a name that already exists (a dangling link included) is never written through. Undo re-checks the path and only removes the file the server itself created.
+7. The server's own state (`.fs-sandbox/`, audit log, undo copies) is refused at startup if it is a link or junction, so a planted link (for example in a cloned repository) cannot redirect the server's own writes.
+8. The outcome (allowed, denied, dry run, undo) is appended to the audit log.
+
+Deny patterns are matched case-insensitively (`.ENV` is `.env` on Windows and macOS). On Windows, alternate data streams (`file:stream`), names ending in a dot or space and reserved device names (`NUL`, `COM1`) are refused.
 
 **Regression tests for real bug classes.** Advisories published in 2025-2026 for MCP filesystem servers include:
 
 - **CVE-2025-53110**: a string-prefix check let `/allowed_dir_extra` pass as inside `/allowed_dir`.
 - **CVE-2025-53109**: symlinks inside an allowed folder could escape the sandbox.
 - **CVE-2025-67366** (another server): paths validated *before* resolving symlinks.
+- **Dangling symlinks** (fixed in fs-sandbox-mcp 0.2.3): a link to a file outside the roots that does not exist yet was treated as a new file inside the root, so `write_file` could create a file outside. See the [changelog](CHANGELOG.en.md) and [SECURITY.md](SECURITY.md).
 
-The test suite (`npm test`, Node's built-in test runner) contains a test for each class: string prefix (`/allowed_extra` is not inside `/allowed`), `../` traversal, a symlink to the outside blocked for reads and writes **including new files**, read-only roots and deny patterns, write plus dry run plus undo (including undo of a newly created file), and an audit log that verifies intact and then **detects tampering** after a line is edited. The tests run on Linux and on Windows, where junctions are used instead of symlinks.
+The test suite (`npm test`, Node's built-in test runner) contains a test for each class: string prefix (`/allowed_extra` is not inside `/allowed`), `../` traversal, a symlink to the outside blocked for reads and writes **including new files**, **dangling links** (absolute, relative and to folders), **chains and loops of links**, **hard links**, links **swapped in between the check and the open**, undo after a swap, planted links in the server's state folder, case and Windows name tricks, read-only roots (also nested inside a writable one) and deny patterns, write plus dry run plus undo, and an audit log that verifies intact and then **detects tampering** after a line is edited. `scripts/escape-e2e.mjs` repeats the main escapes through a real MCP session. The tests run on Linux and on Windows, where junctions are used for folder links and file-link tests are skipped when the account may not create symlinks.
 
 **Audit log format.** Each JSONL line contains the time, the tool, the canonical path, the outcome, a detail, the hash of the previous line (`prev`) and its own SHA-256 `hash`. Changing or deleting any line breaks the chain from that point; the verification function reports the first broken line.
 
-**What it does not protect against.** It cannot stop a client from using *other* tools (for example a shell tool) that bypass this server, and it does not scan file contents. Keep secrets out of the allowed folders, and give the agent only the folders it needs.
+**What it does not protect against.** It cannot stop a client from using *other* tools (for example a shell tool) that bypass this server, and it does not scan file contents. Node.js has no `openat`-style API, so a process that keeps swapping folders for links while the server works is detected after the open rather than made impossible: in that narrow race the worst case is an empty file or folder created and the write refused. Keep secrets out of the allowed folders, and give the agent only the folders it needs.
+
+**Reporting a vulnerability.** Please report security problems privately, as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
 ## Examples
 
@@ -235,7 +243,7 @@ fs-sandbox-mcp runs entirely on your machine. It collects no telemetry and sends
 - **Use and storage:** the audit log (`.fs-sandbox/audit.jsonl`) and undo copies are stored locally, inside your writable folder.
 - **Third-party sharing:** none. File contents reach only the AI client you connected (for example Claude), under that client's own privacy policy.
 - **Retention:** local files stay until you delete them; undo history lasts for the current session.
-- **Contact:** open an issue at https://github.com/cardinelabs/fs-sandbox-mcp/issues.
+- **Contact:** open an issue at https://github.com/cardinelabs/fs-sandbox-mcp/issues; for security problems see [SECURITY.md](SECURITY.md).
 
 ## Other Cardine Labs tools
 
