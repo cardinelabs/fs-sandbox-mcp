@@ -2,7 +2,13 @@
 
 A filesystem server for AI agents (Claude Desktop, Claude Code, Cursor, VS Code and any MCP client) that **stays inside the folders you allow**. You declare which folders are read-only and which are writable, secrets such as `.env`, private keys and `.git` are refused by default, every read and write is recorded in a **tamper-evident audit log**, writes can be **previewed with a dry run**, and the last write can be **undone**.
 
+[![cardinelabs/fs-sandbox-mcp MCP server](https://glama.ai/mcp/servers/cardinelabs/fs-sandbox-mcp/badges/score.svg)](https://glama.ai/mcp/servers/cardinelabs/fs-sandbox-mcp)
+
 **Contents:** [What it does](#what-does-fs-sandbox-mcp-do) · [Who it is for](#who-is-it-for) · [Install](#install) · [Configuration](#configuration) · [Tools](#tools) · [Security model](#security-model) · [Examples](#examples) · [Comparison](#comparison-with-the-official-filesystem-server) · [Limits](#what-it-does-not-do) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Privacy policy](#privacy-policy) · [Other Cardine Labs tools](#other-cardine-labs-tools)
+
+## Try it on Glama
+
+On the [Glama listing](https://glama.ai/mcp/servers/cardinelabs/fs-sandbox-mcp) you can browse the server's tools, check its quality score and test it online with [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## What does fs-sandbox-mcp do?
 
