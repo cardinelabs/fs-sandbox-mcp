@@ -14,6 +14,7 @@ fs-sandbox-mcp exists to keep an AI agent inside the folders you allow, so we tr
 Please report privately, not in a public issue:
 
 - **GitHub:** [report a vulnerability](https://github.com/cardinelabs/fs-sandbox-mcp/security/advisories/new) (Security tab → "Report a vulnerability").
+- **Email:** daledomail@gmail.com (put "Security" in the subject).
 
 Include the version, your operating system, the policy or environment variables you used, and the steps or a small script that shows the problem.
 
