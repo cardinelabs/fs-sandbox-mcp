@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.4 — 2026-12-29
+- New icon and branding. No code changes.
+
 ## 0.2.3 — 2026-12-19 (security fix)
 
 **Security: a dangling symlink inside an allowed root let `write_file` create a file outside the roots.** Versions 0.1.0 to 0.2.2 are affected; upgrade to 0.2.3.

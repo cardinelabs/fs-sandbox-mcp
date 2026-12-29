@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cardinelabs/fs-sandbox-mcp/main/assets/firma-arancio-su-scuro.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/cardinelabs/fs-sandbox-mcp/main/assets/firma-arancio-su-chiaro.png">
+  <img src="https://raw.githubusercontent.com/cardinelabs/fs-sandbox-mcp/main/assets/firma-arancio-su-chiaro.png" alt="Cardine Labs" width="360">
+</picture>
+
 # fs-sandbox-mcp — Secure Filesystem MCP Server with Audit Log, Dry-Run and Undo
 
 A filesystem server for AI agents (Claude Desktop, Claude Code, Cursor, VS Code and any MCP client) that **stays inside the folders you allow**. You declare which folders are read-only and which are writable, secrets such as `.env`, private keys and `.git` are refused by default, every read and write is recorded in a **tamper-evident audit log**, writes can be **previewed with a dry run**, and the last write can be **undone**.
