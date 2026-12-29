@@ -201,19 +201,19 @@ tail -n 3 /path/to/workspace/.fs-sandbox/audit.jsonl
 
 ## Comparison with the official filesystem server
 
-The official reference server, `@modelcontextprotocol/server-filesystem`, is a good general-purpose tool with more operations (multiple-file reads, edit with diff, create and move, directory tree, search, file info) and support for MCP roots. It patched CVE-2025-53109 and CVE-2025-53110 in mid-2025. fs-sandbox-mcp makes a different trade-off:
+The official reference server, `@modelcontextprotocol/server-filesystem`, is a good general-purpose tool with more operations (multiple-file reads, append, edit with diff, create, copy, move and delete, directory tree, search, file info) and support for MCP roots (now deprecated there). It patched CVE-2025-53109 and CVE-2025-53110 in mid-2025. fs-sandbox-mcp makes a different trade-off:
 
 | | Official filesystem server | fs-sandbox-mcp |
 |---|---|---|
-| Number of tools | about a dozen | 4 (read, list, write, undo) |
-| Read-only vs read-write folders | all allowed folders are writable | per-root `ro` / `rw` |
+| Number of tools | 18 (10 with `--read-only`) | 4 (read, list, write, undo) |
+| Read-only vs read-write folders | read-only for the whole server (`--read-only`), or per directory with `--read-only-dir` | per-root `ro` / `rw` |
 | Secrets denied by default | no | yes (`.git`, `.env`, keys) |
 | Audit log | no | hash-chained JSONL, tamper-evident |
 | Dry run | on edits | on every write |
 | Undo | no | last write |
 | Regression tests for the CVE classes | in its own test suite | yes, Linux and Windows junctions |
 
-Use the official server when you need many file operations; use fs-sandbox-mcp when you want the smallest possible surface, read-only folders, secrets blocked and a record of everything the agent did. You can also run both, giving the official server a disposable folder and fs-sandbox-mcp the folders that matter.
+Use the official server when you need many file operations; use fs-sandbox-mcp when you want the smallest possible surface, secrets blocked and a record of everything the agent did. You can also run both, giving the official server a disposable folder and fs-sandbox-mcp the folders that matter.
 
 ## What it does not do
 
