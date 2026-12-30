@@ -48,7 +48,7 @@
     "type": "git",
     "url": "git+https://github.com/cardinelabs/fs-sandbox-mcp.git"
   },
-  "author": "Edoardo D'Alesio (Cardine Labs)",
+  "author": "Cardine Labs",
   "publishConfig": {
     "access": "public"
   },
