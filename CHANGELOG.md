@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.5 — 2026-12-30
+- Package metadata: Cardine Labs as author and licence holder. No code changes.
+
 ## 0.2.4 — 2026-12-29
 - New icon and branding. No code changes.
 
